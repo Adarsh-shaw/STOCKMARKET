@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ExternalLink, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import type { EvidenceDocument } from '../types';
 
@@ -34,6 +34,15 @@ export const EvidenceDrawer: React.FC<EvidenceDrawerProps> = ({
   highlightedQuote,
   onClose,
 }) => {
+  useEffect(() => {
+    if (!doc) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [doc, onClose]);
+
   if (!doc) return null;
 
   return (

@@ -76,7 +76,7 @@ const RUMOUR_PATTERNS: Array<{ pattern: RegExp; label: string }> = [
   { pattern: /\bno\s+(nse|sebi|bse)\s+filing|unconfirmed\s+rumou?r/i, label: 'Explicitly lacks exchange filing' },
 ];
 
-function deterministicPreScreen(doc: EvidenceDocument): {
+export function deterministicPreScreen(doc: EvidenceDocument): {
   flagged: boolean;
   status: VerificationStatus;
   patterns: string[];
@@ -247,7 +247,7 @@ function buildVerifiedCorpusPrompt(verifiedDocs: EvidenceDocument[]): string {
     .join('\n\n');
 }
 
-function verifyClaimCitations(
+export function verifyClaimCitations(
   rawPoints: Array<{ claim: string; docIds: string[]; quotedPassage: string }>,
   verifiedDocs: EvidenceDocument[]
 ): CitedClaim[] {
@@ -365,7 +365,7 @@ STRICT GROUNDING RULES:
   };
 }
 
-function computeRiskCap(
+export function computeRiskCap(
   requestedPct: number,
   quote: MarketQuote,
   portfolio?: PortfolioState

@@ -353,28 +353,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex bg-[#F2F5FB] text-[#0F172A]">
-      {/* Deep Navy Left Sidebar matching StockSense AI */}
-      <aside className="hidden lg:flex w-[256px] shrink-0 flex-col justify-between bg-gradient-to-b from-[#091134] via-[#0F1B4D] to-[#162564] text-white border-r border-indigo-950/60">
-        <div className="p-5 space-y-6">
-          {/* Brand Lockup */}
+      {/* Compact Deep Navy Left Sidebar with Small Linked Slide List */}
+      <aside className="hidden lg:flex w-[212px] shrink-0 flex-col justify-between bg-gradient-to-b from-[#091134] via-[#0F1B4D] to-[#162564] text-white border-r border-indigo-950/60">
+        <div className="p-3.5 space-y-4">
+          {/* Compact Brand Lockup */}
           <button
             type="button"
             onClick={() => setActiveSlide('dashboard')}
-            className="flex items-center gap-2.5 text-left w-full"
+            className="flex items-center gap-2 text-left w-full px-1"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#3B5BDB] to-[#6366F1] flex items-center justify-center shrink-0">
-              <TrendingUp className="w-5 h-5 text-white" />
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#3B5BDB] to-[#6366F1] flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4 text-white" />
             </div>
             <div>
-              <div className="text-base font-bold tracking-tight font-display leading-tight">
+              <div className="text-sm font-bold tracking-tight font-display leading-tight">
                 StockSense AI
               </div>
-              <div className="text-[11px] text-indigo-200/80">Indian Equity Desk</div>
+              <div className="text-[10px] text-indigo-200/75">Indian Equity Desk</div>
             </div>
           </button>
 
-          {/* 12 Interactive Slides Navigation */}
-          <nav className="space-y-1">
+          {/* Small Linked Slide List */}
+          <nav className="relative space-y-0.5" aria-label="Research workflow slides">
+            <div
+              className="absolute left-[14px] top-3 bottom-3 w-px bg-indigo-400/25 pointer-events-none"
+              aria-hidden="true"
+            />
             {SLIDES.map((s) => {
               const Icon = s.icon;
               const isActive = activeSlide === s.id;
@@ -382,15 +386,24 @@ export default function App() {
                 <button
                   key={s.id}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => setActiveSlide(s.id)}
-                  className={`w-full px-3 py-2 rounded-lg text-left flex items-center gap-2.5 text-xs font-medium transition-colors ${
+                  className={`relative w-full px-2 py-1.5 rounded-md text-left flex items-center gap-2 text-[11px] font-medium transition-colors ${
                     isActive
                       ? 'bg-[#3B5BDB] text-white'
                       : 'text-indigo-100/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="font-mono text-[10px] opacity-75">{s.num}</span>
+                  <span
+                    className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 font-mono text-[9px] ${
+                      isActive
+                        ? 'bg-white text-[#3B5BDB] font-bold'
+                        : 'bg-[#172566] text-indigo-200 border border-indigo-400/35'
+                    }`}
+                  >
+                    {Number(s.num)}
+                  </span>
+                  <Icon className="w-3.5 h-3.5 shrink-0 opacity-85" />
                   <span className="truncate">{s.label}</span>
                 </button>
               );
@@ -398,22 +411,22 @@ export default function App() {
           </nav>
         </div>
 
-        {/* Bottom Sidebar Summary */}
-        <div className="p-4 m-4 rounded-xl bg-white/8 border border-white/10 space-y-2">
-          <div className="flex items-center justify-between text-[11px] text-indigo-200">
-            <span>Active Equity</span>
+        {/* Compact Bottom Sidebar Summary */}
+        <div className="p-3 m-3 rounded-lg bg-white/8 border border-white/10 space-y-1">
+          <div className="flex items-center justify-between text-[10px] text-indigo-200">
+            <span>Equity</span>
             <span className="font-mono font-semibold text-white">
               {selectedSymbol.replace('.NS', '')}
             </span>
           </div>
-          <div className="flex items-center justify-between text-[11px] text-indigo-200">
-            <span>Paper Equity</span>
+          <div className="flex items-center justify-between text-[10px] text-indigo-200">
+            <span>Paper</span>
             <span className="font-mono font-semibold text-emerald-300 tabular-nums">
               {formatINR(portfolioSummary.totalValue, true)}
             </span>
           </div>
-          <div className="text-[10px] text-indigo-200/70 pt-1 border-t border-white/10">
-            Investor: {profile.name}
+          <div className="text-[10px] text-indigo-200/70 pt-1 border-t border-white/10 truncate">
+            {profile.name}
           </div>
         </div>
       </aside>
@@ -425,10 +438,11 @@ export default function App() {
           <div className="max-w-[1280px] mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-4">
             {/* Search & Quick Equity Switcher */}
             <div className="flex items-center gap-2.5 flex-1 max-w-md">
-              <form onSubmit={handleSearchSubmit} className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <form onSubmit={handleSearchSubmit} className="relative flex-1" role="search">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
                 <input
                   type="text"
+                  aria-label="Search NSE companies"
                   value={searchInput}
                   onChange={(e) => setSearchInput(e.target.value)}
                   placeholder="Search NSE companies (e.g. TCS, INFY)..."
@@ -502,39 +516,55 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile / Tablet Slide Pill Strip */}
-          <div className="lg:hidden border-t border-slate-200 px-4 py-2 flex items-center gap-1.5 overflow-x-auto bg-slate-50">
+          {/* Compact Mobile / Tablet Linked Slide Strip */}
+          <nav
+            aria-label="Mobile workflow slides"
+            className="lg:hidden border-t border-slate-200 px-3 py-1.5 flex items-center gap-1 overflow-x-auto bg-slate-50"
+          >
             {SLIDES.map((s) => (
               <button
                 key={s.id}
                 type="button"
+                aria-current={activeSlide === s.id ? 'page' : undefined}
                 onClick={() => setActiveSlide(s.id)}
-                className={`px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 text-[11px] font-medium rounded whitespace-nowrap shrink-0 ${
                   activeSlide === s.id
                     ? 'bg-[#3B5BDB] text-white'
                     : 'bg-white text-slate-700 border border-slate-200'
                 }`}
               >
-                {s.num}. {s.label}
+                {Number(s.num)}. {s.label}
               </button>
             ))}
-          </div>
+          </nav>
         </header>
 
         {/* Active Slide Viewport */}
         <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 lg:px-6 py-6 space-y-5">
           {quoteError && (
-            <div className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm">
+            <div
+              role="alert"
+              aria-live="polite"
+              className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm"
+            >
               {quoteError}
             </div>
           )}
           {researchError && (
-            <div className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm">
+            <div
+              role="alert"
+              aria-live="polite"
+              className="bg-red-50 border border-red-200 text-red-800 rounded-xl px-4 py-3 text-sm"
+            >
               {researchError}
             </div>
           )}
           {tradeBanner && (
-            <div className="bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-xl px-4 py-3 text-xs flex items-center justify-between gap-2">
+            <div
+              role="status"
+              aria-live="polite"
+              className="bg-indigo-50 border border-indigo-200 text-indigo-900 rounded-xl px-4 py-3 text-xs flex items-center justify-between gap-2"
+            >
               <span>{tradeBanner}</span>
               <button
                 type="button"

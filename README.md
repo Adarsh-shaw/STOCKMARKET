@@ -178,7 +178,26 @@ Navigate either from the deep-navy left sidebar or sequentially using the header
             ├── SourcesSlide.tsx        # Slide 05: Sources & claim reference ledger
             ├── WelcomeSlide.tsx        # Slide 01: Split-panel onboarding screen
             └── WorkspaceSlide.tsx      # Slide 03: Company workspace with sub-tabs & live chart
+└── tests/
+    ├── marketData.test.ts              # Unit tests for NSE normalization, RSS sanitization & beta/vol math
+    ├── portfolio.test.ts               # Unit tests for position/sector/cash caps, drawdown stops & stress tests
+    └── shieldAndCitations.test.ts      # Unit tests for prompt-injection shield, rumour defense & citation checks
 ```
+
+---
+
+## Problem Statement Alignment
+
+| Requirement | Implementation in Repository | Automated Verification |
+| --- | --- | --- |
+| **01 · Researches** | `server/marketData.ts` (`getMarketQuote`, `fetchLiveIndiaNews`, `buildEvidenceCorpus`) ingests live NSE/BSE prices, NIFTY 50 relative metrics, corporate filings & news. | `tests/marketData.test.ts` |
+| **02 · Debates** | `server/researchEngine.ts` runs 3 parallel analyst agents (`Bullish Growth`, `Bearish Skeptic`, `Risk Strategist`) + `Chief Research Judge`; rendered in `DebateSlide.tsx`. | Verified via `/api/research` |
+| **03 · Commits to a forecast** | `JudgeVerdict` outputs calibrated 4-week probability (`15–88%`), direction vs `NIFTY 50`, expected relative return band & invalidation triggers. | `server/researchEngine.ts` |
+| **04 · Cites everything** | `verifyClaimCitations` checks every `[DOC-X]` & `quotedPassage` against verified sources; interactive `EvidenceDrawer.tsx` & `SourcesSlide.tsx`. | `tests/shieldAndCitations.test.ts` |
+| **05 · Rejects manipulation** | Two-layer `runManipulationShield` (`deterministicPreScreen` + Gemini Auditor) quarantines rumours, hype & prompt injections before forecasting; `ShockSimulatorView.tsx` & `EvidenceShieldView.tsx`. | `tests/shieldAndCitations.test.ts` |
+| **06 · Manages risk** | `computeRiskCap` + `executeRiskCheckedPaperTrade` + `runPortfolioStressTests` enforce `20%` stock, `35%` sector, `15%` cash & `10%` drawdown limits. | `tests/portfolio.test.ts` |
+| **07 · Explains simply** | `ExplainerSlide.tsx` + `/api/translate-brief` + `/api/voice-brief` (`gemini-3.8-flash-lite-tts`) deliver jargon-free briefs in 6 Indian languages + spoken audio. | Verified via `/api/translate-brief` & `/api/voice-brief` |
+| **08 · Stays within guardrails** | Persistent non-SEBI educational disclosures, zero guaranteed return claims, and virtual ₹10L paper-only capital. | `src/App.tsx`, `src/utils/portfolio.ts` |
 
 ---
 
@@ -211,19 +230,22 @@ GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
 APP_URL="http://localhost:3000"
 ```
 
-### Installation & Running Locally
+### Installation, Testing & Running Locally
 
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Start development server (Express + Vite middleware on port 3000)
-npm run dev
+# 2. Run automated unit test suite (14 tests across market data, shield/citations & portfolio risk)
+npm test
 
 # 3. Type-check
 npm run lint
 
-# 4. Build frontend for production and run production server
+# 4. Start development server (Express + Vite middleware on port 3000)
+npm run dev
+
+# 5. Build frontend for production and run production server
 npm run build
 NODE_ENV=production npm start
 ```

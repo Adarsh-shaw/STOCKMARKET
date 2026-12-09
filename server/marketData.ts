@@ -144,7 +144,7 @@ const chartCache = new Map<string, CachedChart>();
 const inFlightCharts = new Map<string, Promise<{ meta: YahooChartMeta; history: PricePoint[] }>>();
 let hostCursor = 0;
 
-function normalizeSymbol(raw: string): string {
+export function normalizeSymbol(raw: string): string {
   const cleaned = raw.trim().toUpperCase();
   if (!cleaned) return 'RELIANCE.NS';
   if (cleaned === '^NSEI' || cleaned.endsWith('.NS') || cleaned.endsWith('.BO')) {
@@ -261,7 +261,7 @@ function computeReturns(points: PricePoint[]): number[] {
   return out;
 }
 
-function computeRiskMetrics(history: PricePoint[], niftyHistory: PricePoint[]) {
+export function computeRiskMetrics(history: PricePoint[], niftyHistory: PricePoint[]) {
   const latest = history[history.length - 1]?.close ?? 0;
   const idx1W = Math.max(0, history.length - 6);
   const idx1M = Math.max(0, history.length - 22);
@@ -455,7 +455,7 @@ export async function getWatchlistQuotes(): Promise<{
   return { nifty, indices, items };
 }
 
-function decodeXmlEntities(input: string): string {
+export function decodeXmlEntities(input: string): string {
   return input
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&amp;/g, '&')

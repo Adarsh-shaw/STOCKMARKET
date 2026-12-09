@@ -1,0 +1,6 @@
+{
+  "name": "Pramana Research Desk",
+  "description": "Autonomous multi-agent AI research desk for live Indian NSE equities with cited analysis, manipulation defense, market shock simulation, and risk-managed paper portfolios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
